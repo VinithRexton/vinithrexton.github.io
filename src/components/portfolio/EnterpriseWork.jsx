@@ -20,7 +20,7 @@ function ProjectVisual({ project }) {
 export default function EnterpriseWork() {
   return (
     <section className="enterprise-work" id="work" aria-labelledby="enterprise-work-title">
-      <div className="section-index">02 / SELECTED ENTERPRISE WORK</div>
+      <div className="section-index">03 / RADANCY CLIENT ENGAGEMENTS</div>
       <div className="enterprise-work__heading">
         <div>
           <h2 id="enterprise-work-title">Career experiences<br /><em>built for the real world.</em></h2>

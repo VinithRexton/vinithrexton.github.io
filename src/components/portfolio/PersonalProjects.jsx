@@ -25,7 +25,7 @@ function PersonalProjectVisual({ project, index }) {
 export default function PersonalProjects() {
   return (
     <section className="personal-projects" id="personal-projects" aria-labelledby="personal-projects-title">
-      <div className="section-index">03 / INDEPENDENT BUILDS</div>
+      <div className="section-index">05 / INDEPENDENT BUILDS</div>
       <div className="personal-projects__heading">
         <div>
           <h2 id="personal-projects-title">Products I build<br /><em>on my own time.</em></h2>

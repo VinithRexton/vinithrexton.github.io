@@ -4,6 +4,9 @@ import Hero from './components/portfolio/Hero';
 import ExpertisePreview from './components/portfolio/ExpertisePreview';
 import EnterpriseWork from './components/portfolio/EnterpriseWork';
 import PersonalProjects from './components/portfolio/PersonalProjects';
+import Experience from './components/portfolio/Experience';
+import ResumeCaseStudies from './components/portfolio/ResumeCaseStudies';
+import Education from './components/portfolio/Education';
 import './styles/portfolio.scss';
 
 const getInitialTheme = () => {
@@ -29,8 +32,11 @@ function App() {
       <main id="main-content">
         <Hero />
         <ExpertisePreview />
+        <Experience />
         <EnterpriseWork />
+        <ResumeCaseStudies />
         <PersonalProjects />
+        <Education />
       </main>
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} Vinith Rexton P.</span>
