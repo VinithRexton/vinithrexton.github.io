@@ -508,3 +508,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .education-section { width: min(100% - 40px, 520px); padding: 65px 0 75px; }
   .education-grid { grid-template-columns: 1fr; }
 }
+
+.resume-case--featured { border-color: var(--accent); }
+.resume-case--featured .resume-case__status { color: var(--accent); font-weight: 700; }
+.resume-case__status { text-decoration: none; }
+.resume-case__status:hover { opacity: .72; }

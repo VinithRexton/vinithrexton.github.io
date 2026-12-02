@@ -2,7 +2,7 @@ const cases = [
   { name: 'TalentOS', org: 'Bounteous x Accolite', category: 'Enterprise HR Management', scope: 'Employee lifecycle workflows · HR administration dashboards' },
   { name: 'NexStock', org: 'Bounteous x Accolite', category: 'Inventory & Warehouse Management', scope: 'Stock visibility · Warehouse operational dashboards' },
   { name: 'FlowTrack', org: 'BLJ Tech Geeks', category: 'Project Management', scope: 'Task tracking · Team coordination interfaces' },
-  { name: 'VisaMate AI', org: 'BLJ Tech Geeks', category: 'Immigration Platform', scope: 'Application journeys · Document workflows · AI-assisted guidance' },
+  { name: 'VisaMate AI', org: 'BLJ Tech Geeks', category: 'Immigration Platform', scope: 'Application journeys · Document workflows · AI-assisted guidance', href: '/case-studies/visamate-ai/' },
   { name: 'ILMS', org: 'ennVee Solutions', category: 'Warehouse Management & Scanner Application', scope: 'Warehouse operations · Scanner-device application · Oracle EBS' },
   { name: 'Nemko', org: 'ennVee Solutions', category: 'Project, Leave & Timesheet Platform', scope: 'Project management · Leave management · Timesheets · Oracle NetSuite' },
   { name: 'Ava Care', org: 'ennVee Solutions', category: 'Sales Order Application', scope: 'Sales order frontend · Oracle Fusion' },
@@ -22,7 +22,7 @@ export default function ResumeCaseStudies() {
       </div>
       <div className="resume-cases__grid">
         {cases.map((item, index) => (
-          <article className="resume-case" key={item.name}>
+          <article className={`resume-case ${item.href ? 'resume-case--featured' : ''}`} key={item.name}>
             <div className={`resume-case__visual resume-case__visual--${index % 4}`}>
               <span className="resume-case__number">0{index + 1}</span>
               <div className="resume-case__monogram">{item.name.slice(0, 2).toUpperCase()}</div>
@@ -33,7 +33,11 @@ export default function ResumeCaseStudies() {
               <h3>{item.name}</h3>
               <p>{item.category}</p>
               <small>{item.scope}</small>
-              <div className="resume-case__status">Detailed case study coming soon <span>↗</span></div>
+              {item.href ? (
+                <a className="resume-case__status" href={item.href}>Read case study <span>↗</span></a>
+              ) : (
+                <div className="resume-case__status">Detailed case study coming soon <span>↗</span></div>
+              )}
             </div>
           </article>
         ))}
