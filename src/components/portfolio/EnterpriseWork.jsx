@@ -7,6 +7,7 @@ import previewClarity from '../../assets/images/preview/Clarity_preview.png';
 import previewDienst from '../../assets/images/preview/Dienst_preview.png';
 import previewDnb from '../../assets/images/preview/dnb_preview.png';
 import previewLeidos from '../../assets/images/preview/ledios_preview.png';
+import previewMethodist from '../../assets/images/preview/Methodist_Preview.png';
 
 const projectPreviews = {
   clarity: previewClarity,
@@ -17,6 +18,7 @@ const projectPreviews = {
   'capone-migration': previewCapital,
   'applied-materials': previewApplied,
   '7-eleven': previewSevenEleven,
+  mlbh: previewMethodist,
 };
 
 function ProjectVisual({ project }) {
