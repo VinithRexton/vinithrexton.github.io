@@ -1,18 +1,45 @@
 import { enterpriseProjects, enterpriseCaseStudyContext } from '../../data/enterpriseProjects';
+import preview3m from '../../assets/images/preview/3m_preview.png';
+import previewSevenEleven from '../../assets/images/preview/7-Eleven_Preview.png';
+import previewApplied from '../../assets/images/preview/applied_preview.png';
+import previewCapital from '../../assets/images/preview/capital_preview.png';
+import previewClarity from '../../assets/images/preview/Clarity_preview.png';
+import previewDienst from '../../assets/images/preview/Dienst_preview.png';
+import previewDnb from '../../assets/images/preview/dnb_preview.png';
+import previewLeidos from '../../assets/images/preview/ledios_preview.png';
+
+const projectPreviews = {
+  clarity: previewClarity,
+  leidos: previewLeidos,
+  'dienst-toeslagen': previewDienst,
+  '3m': preview3m,
+  dnb: previewDnb,
+  'capone-migration': previewCapital,
+  'applied-materials': previewApplied,
+  '7-eleven': previewSevenEleven,
+};
 
 function ProjectVisual({ project }) {
+  const preview = projectPreviews[project.id];
+
   return (
     <div className={`enterprise-visual enterprise-visual--${project.visual}`} aria-hidden="true">
-      <div className="enterprise-visual__top"><span /><span /><span /></div>
-      <div className="enterprise-visual__content">
-        <span className="enterprise-visual__eyebrow">CAREERS / OPPORTUNITIES</span>
-        <span className="enterprise-visual__brand">{project.name}</span>
-        <span className="enterprise-visual__rule" />
-        <span className="enterprise-visual__line enterprise-visual__line--long" />
-        <span className="enterprise-visual__line enterprise-visual__line--short" />
-        <span className="enterprise-visual__cta">EXPLORE ROLES ↗</span>
-      </div>
-      <span className="enterprise-visual__index">WEB EXPERIENCE / 0{enterpriseProjects.indexOf(project) + 1}</span>
+      {preview ? (
+        <img className="enterprise-visual__image" src={preview} alt="" loading="lazy" />
+      ) : (
+        <>
+          <div className="enterprise-visual__top"><span /><span /><span /></div>
+          <div className="enterprise-visual__content">
+            <span className="enterprise-visual__eyebrow">CAREERS / OPPORTUNITIES</span>
+            <span className="enterprise-visual__brand">{project.name}</span>
+            <span className="enterprise-visual__rule" />
+            <span className="enterprise-visual__line enterprise-visual__line--long" />
+            <span className="enterprise-visual__line enterprise-visual__line--short" />
+            <span className="enterprise-visual__cta">EXPLORE ROLES ↗</span>
+          </div>
+          <span className="enterprise-visual__index">WEB EXPERIENCE / 0{enterpriseProjects.indexOf(project) + 1}</span>
+        </>
+      )}
     </div>
   );
 }
