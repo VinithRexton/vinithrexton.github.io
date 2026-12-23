@@ -3,7 +3,17 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main  # or 'master' if that's your default branch
+      - main
+  workflow_dispatch:
+
+# Only one job may publish gh-pages at a time. Keep the newest pending
+# deployment so rapid commits cannot race while pushing the deployment branch.
+concurrency:
+  group: gh-pages-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   build-and-deploy:
@@ -16,10 +26,11 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build project
         run: npm run build
