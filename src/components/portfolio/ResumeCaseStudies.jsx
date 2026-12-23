@@ -3,10 +3,10 @@ const cases = [
   { name: 'NexStock', org: 'BLJ Tech Geeks', category: 'Inventory & Warehouse Management', scope: 'Stock visibility · Warehouse operations · Procurement', href: '/case-studies/nexstock/' },
   { name: 'NexTrack', org: 'BLJ Tech Geeks', category: 'Project & Issue Management', scope: 'Kanban workflows · Sprint planning · Issue collaboration', href: '/case-studies/nextrack/' },
   { name: 'VisaMate AI', org: 'BLJ Tech Geeks', category: 'Immigration Platform', scope: 'Application journeys · Document workflows · AI-assisted guidance', href: '/case-studies/visamate-ai/' },
-  { name: 'ILMS', org: 'ennVee Solutions', category: 'Warehouse Management & Scanner Application', scope: 'Warehouse operations · Scanner-device application · Oracle EBS' },
-  { name: 'Nemko', org: 'ennVee Solutions', category: 'Project, Leave & Timesheet Platform', scope: 'Project management · Leave management · Timesheets · Oracle NetSuite' },
-  { name: 'Ava Care', org: 'ennVee Solutions', category: 'Sales Order Application', scope: 'Sales order frontend · Oracle Fusion' },
-  { name: 'Berar Finance', org: 'ennVee Solutions', category: 'Accounting Management', scope: 'Accounting workflows · Oracle NetSuite' }
+  { name: 'ILMS', org: 'ennVee Solutions', category: 'Warehouse Management & Scanner Application', scope: 'Warehouse operations · Scanner-device application · Oracle EBS', href: '/case-studies/ilms/' },
+  { name: 'Nemko', org: 'ennVee Solutions', category: 'Project, Leave & Timesheet Platform', scope: 'Project management · Leave management · Timesheets · Oracle NetSuite', href: '/case-studies/nemko/' },
+  { name: 'Ava Care', org: 'ennVee Solutions', category: 'Sales Order Application', scope: 'Sales order frontend · Oracle Fusion', href: '/case-studies/ava-care/' },
+  { name: 'Berar Finance', org: 'ennVee Solutions', category: 'Accounting Management', scope: 'Accounting workflows · Oracle NetSuite', href: '/case-studies/berar-finance/' }
 ];
 
 export default function ResumeCaseStudies() {
@@ -36,7 +36,7 @@ export default function ResumeCaseStudies() {
               {item.href ? (
                 <a className="resume-case__status" href={item.href}>Read case study <span>↗</span></a>
               ) : (
-                <div className="resume-case__status">Detailed case study coming soon <span>↗</span></div>
+                <div className="resume-case__status">Project overview <span>↗</span></div>
               )}
             </div>
           </article>
